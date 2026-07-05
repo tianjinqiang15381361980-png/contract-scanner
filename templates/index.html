@@ -17,6 +17,7 @@
   --cyan:#5ad0e6;--cyanGlow:rgba(90,208,230,.12);
   --blue:#5b9cf6;--blueGlow:rgba(91,156,246,.12);
   --cGrad:linear-gradient(180deg,rgba(243,179,75,.03),transparent);
+  --radius:12px;
 }
 html{scroll-behavior:smooth}
 body{
@@ -32,157 +33,144 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellips
 ::-webkit-scrollbar-thumb:hover{background:rgba(100,120,200,.25)}
 ::selection{background:rgba(243,179,75,.2);color:#fff}
 
-.wrap{max-width:1300px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+.wrap{max-width:1400px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
 
 /* ── Top Bar ── */
-.top-bar{display:flex;align-items:center;gap:20px;padding:14px 24px;position:sticky;top:0;z-index:50;min-height:56px;background:rgba(8,11,20,.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--bc)}
-.brand{font-size:15px;font-weight:700;letter-spacing:1.5px;flex-shrink:0;position:relative;background:var(--amberGrad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.brand::after{content:'◆';position:absolute;right:-18px;top:-2px;font-size:8px;background:var(--amberGrad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.brand small{font-weight:400;font-size:9px;letter-spacing:0;background:none;-webkit-text-fill-color:initial;color:var(--txt3)}
-.top-info{margin-left:auto;display:flex;align-items:center;gap:18px;font-size:11px;color:var(--txt3)}
+.top-bar{display:flex;align-items:center;gap:16px;padding:12px 20px;position:sticky;top:0;z-index:50;min-height:52px;background:rgba(8,11,20,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--bc)}
+.brand{font-size:14px;font-weight:700;letter-spacing:1px;flex-shrink:0;background:var(--amberGrad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.brand small{font-weight:400;font-size:9px;letter-spacing:0;background:none;-webkit-text-fill-color:initial;color:var(--txt3);margin-left:4px}
+.top-info{margin-left:auto;display:flex;align-items:center;gap:14px;font-size:11px;color:var(--txt3)}
 .top-info .dot{width:6px;height:6px;border-radius:50%;display:inline-block;margin-right:4px}
 .top-info .dot.on{background:var(--green);box-shadow:0 0 8px var(--greenGlow)}
 .top-info .dot.off{background:var(--txt3)}
 .top-info .dot.busy{background:var(--amber);animation:dotPulse 1.2s ease-in-out infinite}
-
 @keyframes dotPulse{0%,100%{opacity:1;box-shadow:0 0 4px var(--amber)}50%{opacity:0.3;box-shadow:0 0 12px var(--amber)}}
-
 .btn{padding:6px 14px;border-radius:6px;font-size:11px;font-weight:600;cursor:pointer;border:0;font-family:inherit;transition:all .2s ease;display:flex;align-items:center;gap:5px}
 .btn-primary{background:var(--amberGrad);color:#080b14;box-shadow:0 2px 12px var(--amberGlow)}
 .btn-primary:hover{transform:translateY(-1px);box-shadow:0 4px 20px var(--amberGlow)}
 .btn-primary:active{transform:translateY(0)}
 .btn-primary:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
 
-/* ── Hero ── */
-.hero{padding:36px 0 20px;position:relative}
-.hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--bc2),transparent)}
-.hero .pre{font-size:10px;text-transform:uppercase;letter-spacing:3px;margin-bottom:6px;color:var(--txt3)}
-.hero h1{font-size:28px;font-weight:700;letter-spacing:.3px;background:var(--amberGrad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:inline-block}
-.hero .sub{font-size:13px;margin-top:4px;color:var(--txt2);max-width:600px}
-.hero-meta{display:flex;gap:28px;margin-top:10px;font-size:12px;font-variant-numeric:tabular-nums;color:var(--txt3)}
-.hero-meta span{display:flex;align-items:center;gap:5px}
+/* ── Stats Bar ── */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0 12px}
+.stat-card{padding:14px 16px;border-radius:var(--radius);background:rgba(17,22,41,.5);border:1px solid var(--bc);text-align:center;position:relative;overflow:hidden;backdrop-filter:blur(8px)}
+.stat-card::before{content:'';position:absolute;inset:0;background:var(--cGrad);pointer-events:none;border-radius:var(--radius)}
+.stat-card .num{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1;position:relative;z-index:1}
+.stat-card .lb{font-size:10px;margin-top:4px;letter-spacing:.5px;color:var(--txt3);position:relative;z-index:1}
 
-/* ── Pulse Bar ── */
-.pulse-bar{display:flex;gap:12px;margin:18px 0 10px;padding:16px 20px;border-radius:14px;position:relative;overflow:hidden;background:rgba(17,22,41,.6);border:1px solid var(--bc);backdrop-filter:blur(8px)}
-.pulse-bar::before{content:'';position:absolute;inset:0;background:var(--cGrad);pointer-events:none;border-radius:14px}
-.pulse-item{flex:1;text-align:center;padding:4px 0;position:relative;z-index:1}
-.pulse-item .num{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
-.pulse-item .lb{font-size:10px;margin-top:3px;letter-spacing:.5px;color:var(--txt3)}
-
-/* ── Filter Bar ── */
-.filter-bar{display:flex;align-items:center;gap:12px;padding:14px 0 16px;overflow-x:auto;flex-wrap:nowrap}
-.f-group{display:flex;gap:3px;border-radius:8px;padding:3px;flex-shrink:0;background:rgba(255,255,255,.03);border:1px solid var(--bc)}
-.f-group button{padding:6px 14px;border-radius:5px;font-size:11px;font-weight:500;white-space:nowrap;transition:all .18s ease;cursor:pointer;border:0;font-family:inherit;color:var(--txt3);background:none}
+/* ── Filter Row ── */
+.filter-row{display:flex;align-items:center;gap:10px;padding:8px 0 12px;overflow-x:auto;flex-wrap:nowrap}
+.f-group{display:flex;gap:2px;border-radius:8px;padding:3px;flex-shrink:0;background:rgba(255,255,255,.03);border:1px solid var(--bc)}
+.f-group button{padding:6px 14px;border-radius:5px;font-size:11px;font-weight:500;white-space:nowrap;cursor:pointer;border:0;font-family:inherit;color:var(--txt3);background:none;transition:all .15s ease}
 .f-group button:hover{color:var(--txt2);background:rgba(255,255,255,.04)}
 .f-group button.is-active{color:var(--amber);background:var(--amberGlow)}
 .f-group button.is-active.grade-buy{color:var(--green);background:var(--greenGlow)}
 .f-group button.is-active.grade-sell{color:var(--red);background:var(--redGlow)}
-.f-spr{flex:1;min-width:8px}
+.f-spacer{flex:1;min-width:8px}
 .search-box{position:relative;flex-shrink:0}
-.search-box input{border-radius:6px;padding:7px 12px 7px 30px;font-size:12px;width:160px;outline:0;font-family:inherit;transition:all .2s ease;background:rgba(255,255,255,.03);border:1px solid var(--bc);color:var(--txt)}
+.search-box input{border-radius:6px;padding:7px 12px 7px 30px;font-size:12px;width:160px;outline:0;font-family:inherit;background:rgba(255,255,255,.03);border:1px solid var(--bc);color:var(--txt);transition:all .2s ease}
 .search-box input:focus{border-color:rgba(243,179,75,.35);box-shadow:0 0 0 3px rgba(243,179,75,.06)}
 .search-box input::placeholder{color:var(--txt3)}
 .search-box .si{position:absolute;left:11px;top:50%;transform:translateY(-50%);font-size:13px;pointer-events:none;color:var(--txt3)}
 
-/* ── Cards ── */
-.c-list{display:flex;flex-direction:column;gap:10px;margin:10px 0 32px}
+/* ── Card Grid ── */
+.card-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:0 0 28px}
 .card{
-  display:flex;align-items:center;gap:16px;
-  padding:18px 22px;border-radius:14px;cursor:pointer;
-  background:rgba(17,22,41,.5);border:1px solid var(--bc);
+  display:flex;align-items:center;gap:14px;
+  padding:16px 18px;border-radius:var(--radius);cursor:pointer;
+  background:rgba(17,22,41,.45);border:1px solid var(--bc);
   backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
   transition:all .2s ease;position:relative;overflow:hidden;
-  animation:cardIn .4s cubic-bezier(.4,0,.2,1) both;
+  animation:cardIn .35s cubic-bezier(.4,0,.2,1) both;
 }
-@keyframes cardIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-.card::before{content:'';position:absolute;inset:0;background:var(--cGrad);pointer-events:none;border-radius:14px}
-.card:hover{background:rgba(22,27,50,.7);border-color:var(--bc2);transform:translateY(-2px);box-shadow:0 8px 32px rgba(0,0,0,.25)}
+@keyframes cardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.card::before{content:'';position:absolute;inset:0;background:var(--cGrad);pointer-events:none;border-radius:var(--radius)}
+.card:hover{background:rgba(22,27,50,.65);border-color:var(--bc2);transform:translateY(-1px);box-shadow:0 6px 24px rgba(0,0,0,.2)}
 .card.buy{border-color:rgba(34,217,138,.08)}
-.card.buy:hover{border-color:rgba(34,217,138,.2);box-shadow:0 8px 32px rgba(34,217,138,.06)}
+.card.buy:hover{border-color:rgba(34,217,138,.18);box-shadow:0 6px 24px rgba(34,217,138,.05)}
 .card.sell{border-color:rgba(255,90,103,.08)}
-.card.sell:hover{border-color:rgba(255,90,103,.2);box-shadow:0 8px 32px rgba(255,90,103,.06)}
+.card.sell:hover{border-color:rgba(255,90,103,.18);box-shadow:0 6px 24px rgba(255,90,103,.05)}
 
-.card-verdict{font-size:20px;font-weight:700;width:36px;text-align:center;flex-shrink:0;position:relative;z-index:1}
-.card-verdict.buy{color:var(--green);filter:drop-shadow(0 0 10px var(--greenGlow))}
-.card-verdict.sell{color:var(--red);filter:drop-shadow(0 0 10px var(--redGlow))}
+.card-left{display:flex;align-items:center;gap:10px;min-width:0;flex:1;position:relative;z-index:1}
+.card-verdict{font-size:16px;font-weight:700;width:28px;text-align:center;flex-shrink:0}
+.card-verdict.buy{color:var(--green);filter:drop-shadow(0 0 8px var(--greenGlow))}
+.card-verdict.sell{color:var(--red);filter:drop-shadow(0 0 8px var(--redGlow))}
 .card-verdict.neutral{color:var(--txt3)}
 
-.card-icon{display:flex;align-items:center;gap:10px;min-width:0;flex:1;position:relative;z-index:1}
-.card-icon .pair-badge{
+.pair-badge{
   width:28px;height:28px;border-radius:8px;flex-shrink:0;
   display:flex;align-items:center;justify-content:center;
   font-size:12px;font-weight:700;color:#fff
 }
-.card-icon .nm{font-weight:700;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.card-icon .nm small{font-weight:400;font-size:10px;color:var(--txt2);display:block;margin-top:1px}
+.card-info{min-width:0}
+.card-info .pair{font-weight:700;font-size:14px}
+.card-info .pair small{font-weight:400;font-size:10px;color:var(--txt2);display:block;margin-top:1px}
 
-.card-info{display:flex;align-items:center;gap:24px;flex:2;position:relative;z-index:1}
-.card-info .s{text-align:center;min-width:50px}
-.card-info .s .v{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
-.card-info .s .l{font-size:9px;color:var(--txt3);text-transform:uppercase;letter-spacing:.6px;margin-top:2px}
+.card-metrics{display:flex;align-items:center;gap:16px;position:relative;z-index:1;flex-shrink:0}
+.m{text-align:center;min-width:42px}
+.m .v{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.m .l{font-size:8px;color:var(--txt3);text-transform:uppercase;letter-spacing:.5px;margin-top:2px}
 
-.card-tags{display:flex;gap:4px;flex-wrap:wrap;flex:1.4;min-width:0;position:relative;z-index:1}
-.ct{font-size:9px;padding:3px 8px;border-radius:12px;font-weight:500;letter-spacing:.2px}
+.card-tags{display:flex;gap:3px;flex-wrap:wrap;max-width:120px;position:relative;z-index:1;flex-shrink:0}
+.ct{font-size:8px;padding:2px 7px;border-radius:10px;font-weight:500;letter-spacing:.2px;white-space:nowrap}
 .ct-buy{background:var(--greenGlow);color:var(--green);border:1px solid rgba(34,217,138,.08)}
 .ct-sell{background:var(--redGlow);color:var(--red);border:1px solid rgba(255,90,103,.08)}
 .ct-neutral{background:rgba(255,255,255,.03);color:var(--txt3);border:1px solid var(--bc)}
 
 .card-strength{
-  width:4px;height:32px;border-radius:2px;flex-shrink:0;position:relative;z-index:1;
+  width:3px;height:28px;border-radius:2px;flex-shrink:0;position:relative;z-index:1;
   transition:all .4s ease;
 }
-.card-strength.bull{background:var(--green);box-shadow:0 0 10px var(--greenGlow)}
-.card-strength.bear{background:var(--red);box-shadow:0 0 10px var(--redGlow)}
+.card-strength.bull{background:var(--green);box-shadow:0 0 8px var(--greenGlow)}
+.card-strength.bear{background:var(--red);box-shadow:0 0 8px var(--redGlow)}
 .card-strength.neutral{background:var(--txt3)}
+
+.empty{grid-column:1/-1;text-align:center;padding:48px 20px;font-size:13px;border-radius:10px;border:1px dashed;color:var(--txt3);background:rgba(17,22,41,.3);border-color:var(--bc)}
 
 /* ── Drawer ── */
 .db{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);z-index:100;opacity:0;transition:opacity .25s ease}
 .db.open{display:block;opacity:1}
-.dw{position:fixed;top:0;right:-520px;width:520px;height:100%;z-index:101;transition:right .35s cubic-bezier(.22,1,.36,1);padding:32px;overflow-y:auto;border-left:1px solid var(--bc);background:rgba(14,18,37,.97);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.dw{position:fixed;top:0;right:-480px;width:480px;max-width:100vw;height:100%;z-index:101;transition:right .35s cubic-bezier(.22,1,.36,1);padding:28px;overflow-y:auto;border-left:1px solid var(--bc);background:rgba(14,18,37,.97);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
 .dw.open{right:0}
-.dw-close{float:right;font-size:18px;cursor:pointer;padding:6px 10px;border-radius:6px;transition:all .15s;line-height:1;color:var(--txt3);background:none;border:0;font-family:inherit}
+.dw-close{float:right;font-size:18px;cursor:pointer;padding:4px 8px;border-radius:6px;transition:all .15s;line-height:1;color:var(--txt3);background:none;border:0;font-family:inherit}
 .dw-close:hover{background:rgba(255,255,255,.05);color:var(--txt)}
-.dw-hdr{display:flex;align-items:center;gap:14px;margin-bottom:6px}
-.dw-hdr .pair-badge{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:#fff;flex-shrink:0}
-.dw-hdr .hg{display:flex;align-items:center;gap:12px}
-.dw-hdr .hg h2{font-size:22px;font-weight:600}
-.dw-sub{font-size:12px;margin-bottom:20px;display:flex;gap:12px;align-items:center;color:var(--txt2)}
-.dw-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
-.dw-f{padding:12px 14px;border-radius:8px;position:relative;overflow:hidden;background:rgba(255,255,255,.03);border:1px solid var(--bc)}
-.dw-f::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--bc2),transparent)}
-.dw-f label{font-size:9px;display:block;margin-bottom:2px;text-transform:uppercase;letter-spacing:.6px;color:var(--txt3)}
-.dw-f .val{font-size:15px;font-weight:500;font-variant-numeric:tabular-nums;position:relative;z-index:1;color:var(--txt)}
-.dw-sec{padding-top:14px;margin-top:14px;border-top:1px solid var(--bc)}
-.dw-sec h3{font-size:12px;margin-bottom:10px;font-weight:600;letter-spacing:.5px;color:var(--txt2)}
-.dw-ind{display:flex;align-items:center;gap:10px;font-size:12px;padding:5px 0;color:var(--txt2)}
-.dw-ind .dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
-.don{background:var(--green);box-shadow:0 0 10px var(--greenGlow)}
+.dw-hdr{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+.dw-hdr .pair-badge{width:36px;height:36px;border-radius:10px;font-size:16px;font-weight:700;color:#fff;flex-shrink:0}
+.dw-hdr .hg{display:flex;align-items:center;gap:10px}
+.dw-hdr .hg h2{font-size:20px;font-weight:600}
+.dw-sub{font-size:11px;margin-bottom:16px;display:flex;gap:10px;align-items:center;color:var(--txt2)}
+.dw-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.dw-f{padding:10px 12px;border-radius:8px;background:rgba(255,255,255,.03);border:1px solid var(--bc)}
+.dw-f label{font-size:9px;display:block;margin-bottom:2px;text-transform:uppercase;letter-spacing:.5px;color:var(--txt3)}
+.dw-f .val{font-size:14px;font-weight:500;font-variant-numeric:tabular-nums;color:var(--txt)}
+.dw-sec{padding-top:12px;margin-top:12px;border-top:1px solid var(--bc)}
+.dw-sec h3{font-size:11px;margin-bottom:8px;font-weight:600;letter-spacing:.4px;color:var(--txt2)}
+.dw-ind{display:flex;align-items:center;gap:8px;font-size:11px;padding:4px 0;color:var(--txt2)}
+.dw-ind .dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.don{background:var(--green);box-shadow:0 0 8px var(--greenGlow)}
 .doff{background:rgba(255,255,255,.04);border:1px solid var(--bc)}
 
-.empty{text-align:center;padding:48px 20px;font-size:13px;border-radius:10px;margin-top:8px;border:1px dashed;color:var(--txt3);background:rgba(17,22,41,.3);border-color:var(--bc)}
+.footer{text-align:center;font-size:10px;padding:16px 0;margin-top:8px;letter-spacing:.2px;color:var(--txt3);border-top:1px solid var(--bc)}
 
-.footer{text-align:center;font-size:10px;padding:20px 0;margin-top:20px;letter-spacing:.3px;color:var(--txt3);border-top:1px solid var(--bc)}
-
-@media(max-width:1024px){
-  .card{flex-wrap:wrap;gap:12px}
-  .card-info{gap:16px;flex:1 0 100%}
-  .card-tags{flex:0 0 auto}
-  .dw{width:100%;right:-100%}
+@media(max-width:900px){
+  .card-grid{grid-template-columns:1fr}
 }
 @media(max-width:640px){
-  .wrap{padding:0 12px}
-  .top-bar{padding:12px;gap:12px;flex-wrap:wrap}
-  .hero{padding:24px 0 12px}
-  .hero h1{font-size:22px}
-  .pulse-bar{flex-wrap:wrap;gap:6px;padding:12px 14px}
-  .pulse-item{flex:1 0 30%}
-  .pulse-item .num{font-size:20px}
-  .card{padding:14px 16px;gap:10px}
-  .card-icon .nm{font-size:14px}
-  .card-info{gap:10px}
-  .card-info .s .v{font-size:12px}
-  .search-box input{width:110px}
+  .wrap{padding:0 10px}
+  .top-bar{padding:10px 12px;gap:8px}
+  .top-info{gap:10px}
+  .top-info span:not(#navStatus){display:none}
+  .stats-row{gap:6px;margin:12px 0 8px}
+  .stat-card{padding:10px 8px}
+  .stat-card .num{font-size:20px}
+  .filter-row{padding:4px 0 8px}
   .f-group button{padding:5px 10px;font-size:10px}
+  .search-box input{width:100px}
+  .card{padding:12px 14px;gap:10px;flex-wrap:wrap}
+  .card-metrics{gap:10px}
+  .m .v{font-size:12px}
+  .card-tags{max-width:80px}
+  .dw{width:100%;right:-100%;padding:20px}
 }
 </style>
 </head>
@@ -192,7 +180,7 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellips
 
   <!-- Top Bar -->
   <nav class="top-bar">
-    <a class="brand" href="#">⟡ 合约扫描<small> v1</small></a>
+    <a class="brand" href="#">⟡ 合约扫描<small>v1</small></a>
     <div class="top-info">
       <span id="navStatus"><span class="dot off"></span>未连接</span>
       <span id="navTime">--</span>
@@ -203,45 +191,33 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellips
     </div>
   </nav>
 
-  <!-- Hero -->
-  <header class="hero">
-    <div class="pre">Technical Analysis Dashboard</div>
-    <h1 id="heroTitle">合约信号面板</h1>
-    <p class="sub" id="heroSub">多指标共振 · RSI · MACD · EMA · 布林带 · 实时扫描</p>
-    <div class="hero-meta" id="heroMeta">
-      <span>◷ --</span>
-      <span>⊞ -- 个交易对</span>
-      <span>◉ -- 个信号</span>
-    </div>
-  </header>
-
-  <!-- Pulse Bar -->
-  <div class="pulse-bar" id="pulseBar">
-    <div class="pulse-item"><div class="num" style="color:var(--green)">-</div><div class="lb">买入</div></div>
-    <div class="pulse-item"><div class="num" style="color:var(--red)">-</div><div class="lb">卖出</div></div>
-    <div class="pulse-item"><div class="num" style="color:var(--txt3)">-</div><div class="lb">中性</div></div>
-    <div class="pulse-item"><div class="num" style="color:var(--amber)">-</div><div class="lb">总信号</div></div>
+  <!-- Stats Bar -->
+  <div class="stats-row" id="statsRow">
+    <div class="stat-card"><div class="num" style="color:var(--green)" id="sBuy">-</div><div class="lb">买入</div></div>
+    <div class="stat-card"><div class="num" style="color:var(--red)" id="sSell">-</div><div class="lb">卖出</div></div>
+    <div class="stat-card"><div class="num" style="color:var(--txt3)" id="sNeutral">-</div><div class="lb">中性</div></div>
+    <div class="stat-card"><div class="num" style="color:var(--amber)" id="sTotal">-</div><div class="lb">总信号</div></div>
   </div>
 
-  <!-- Filter Bar -->
-  <div class="filter-bar">
+  <!-- Filter Row -->
+  <div class="filter-row">
     <div class="f-group" id="fVerdict">
       <button class="is-active" data-v="all">全部</button>
-      <button class="grade-buy" data-v="buy" style="color:var(--green)">📈 买入</button>
-      <button class="grade-sell" data-v="sell" style="color:var(--red)">📉 卖出</button>
-      <button data-v="neutral">⏸ 中性</button>
+      <button class="grade-buy" data-v="buy" style="color:var(--green)">买入</button>
+      <button class="grade-sell" data-v="sell" style="color:var(--red)">卖出</button>
+      <button data-v="neutral">中性</button>
     </div>
-    <div class="f-spr"></div>
+    <div class="f-spacer"></div>
     <div class="search-box">
       <span class="si">⌕</span>
-      <input type="text" id="searchInput" placeholder="搜索交易对…" oninput="onSearch()" spellcheck="false">
+      <input type="text" id="searchInput" placeholder="搜索…" oninput="onSearch()" spellcheck="false">
     </div>
   </div>
 
-  <!-- Cards -->
-  <div id="cardsContainer"></div>
+  <!-- Card Grid -->
+  <div class="card-grid" id="cardGrid"></div>
 
-  <p class="footer" id="footer">合约扫描系统 · 多因子技术分析 · 公开研究，不构成投资建议。</p>
+  <p class="footer" id="footer">合约扫描 · 多因子技术分析 · 公开研究，不构成投资建议</p>
 </div>
 
 <!-- Drawer -->
@@ -253,18 +229,15 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellips
 
 <script>
 let S={data:[],filter:'all',search:'',loading:false};
-
+const TIMEFRAME='15m';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;');
-
-function fmtPct(v){if(v==null||isNaN(v))return'--';const n=+v;return(n>=0?'+':'')+n.toFixed(2)+'%'}
-function fmtTime(ts){try{return new Date(ts).toLocaleTimeString()}catch(e){return'--'}}
-function fmtDate(ts){try{return new Date(ts).toLocaleString()}catch(e){return'--'}}
-
+const fmtPct=v=>{if(v==null||isNaN(v))return'--';const n=+v;return(n>=0?'+':'')+n.toFixed(2)+'%'}
+const fmtTime=ts=>{try{return new Date(ts).toLocaleTimeString()}catch(e){return'--'}}
+const fmtDate=ts=>{try{return new Date(ts).toLocaleString()}catch(e){return'--'}}
 const ICON_COLORS=['#22d98a','#5b9cf6','#f3b34b','#5ad0e6','#a78bfa','#f472b6'];
-
-function pairColor(s){return ICON_COLORS[s.length%ICON_COLORS.length]}
-function pairChar(s){const p=s.split('/')[0];return p?p.charAt(0).toUpperCase():'?'}
+const pairColor=s=>ICON_COLORS[s.length%ICON_COLORS.length]
+const pairChar=s=>{const p=s.split('/')[0];return p?p.charAt(0).toUpperCase():'?'}
 
 function fetchData(){
   S.loading=true;
@@ -279,7 +252,6 @@ function triggerScan(){
   $('scanBtn').disabled=true;
   $('scanBtnText').textContent='⟳ 扫描中…';
   fetchData();
-  // re-enable after 2s
   setTimeout(()=>{$('scanBtn').disabled=false;$('scanBtnText').textContent='⟳ 扫描'},2000);
 }
 
@@ -290,7 +262,6 @@ function setFilter(v){
   document.querySelectorAll('#fVerdict button').forEach(b=>b.classList.toggle('is-active',b.dataset.v===v));
   renderCards();
 }
-
 document.querySelectorAll('#fVerdict button').forEach(el=>{el.addEventListener('click',()=>setFilter(el.dataset.v))});
 
 function filteredData(){
@@ -307,42 +278,30 @@ function render(){
   const ts=d.length?d[0].timestamp||'':'';
   const total=d.length;
 
-  // Status
   const status=$('navStatus');
   status.innerHTML='<span class="dot on"></span>已连接';
-
   $('navTime').textContent=ts?fmtTime(ts):'--';
-  $('navCount').textContent=total+' 个交易对';
+  $('navCount').textContent=total+' 个对';
 
-  // Hero meta
-  $('heroMeta').innerHTML='<span>◷ '+fmtDate(ts)+'</span><span>⊞ '+total+' 个交易对</span><span>◉ '+(total>0?total:'--')+' 个信号</span>';
-
-  // Pulse bar
   let buys=0,sells=0,neutrals=0;
   d.forEach(x=>{if(x.error)return;if(x.verdict==='buy')buys++;else if(x.verdict==='sell')sells++;else neutrals++});
-  const pb=$('pulseBar');
-  pb.innerHTML=
-    '<div class="pulse-item"><div class="num" style="color:var(--green)">'+buys+'</div><div class="lb">买入</div></div>'+
-    '<div class="pulse-item"><div class="num" style="color:var(--red)">'+sells+'</div><div class="lb">卖出</div></div>'+
-    '<div class="pulse-item"><div class="num" style="color:var(--txt3)">'+neutrals+'</div><div class="lb">中性</div></div>'+
-    '<div class="pulse-item"><div class="num" style="color:var(--amber)">'+(buys+sells+neutrals)+'</div><div class="lb">总信号</div></div>';
+  $('sBuy').textContent=buys;
+  $('sSell').textContent=sells;
+  $('sNeutral').textContent=neutrals;
+  $('sTotal').textContent=total;
 
-  // Update footer
-  $('footer').textContent='合约扫描系统 · 最后更新 '+fmtDate(ts)+' · 多因子技术分析 · 公开研究，不构成投资建议。';
-
+  $('footer').textContent='合约扫描 · 最后更新 '+fmtDate(ts)+' · 多因子技术分析 · 公开研究，不构成投资建议';
   renderCards();
 }
 
 function renderCards(){
   const items=filteredData();
-  const rc=$('cardsContainer');
-
+  const grid=$('cardGrid');
   if(!items.length){
-    rc.innerHTML='<div class="list"><div class="empty">'+(S.search?'无匹配"'+esc(S.search)+'"':S.filter!=='all'?'无'+S.filter+'信号':'暂无数据，点击扫描')+'</div></div>';
+    grid.innerHTML='<div class="empty">'+(S.search?'无匹配"'+esc(S.search)+'"':S.filter!=='all'?'无'+S.filter+'信号':'暂无数据，点击扫描')+'</div>';
     return;
   }
-
-  rc.innerHTML='<div class="c-list">'+items.map((d,i)=>cardHTML(d,i)).join('')+'</div>';
+  grid.innerHTML=items.map((d,i)=>cardHTML(d,i)).join('');
 }
 
 function cardHTML(d,i){
@@ -353,23 +312,24 @@ function cardHTML(d,i){
   const pc=d.price||{};
   const cc=pc.change_24h>=0?'pos':'neg';
   const cs=pc.change_24h>=0?'+':'';
-
   const ind=d.indicators||{};
+
   const tags=[];
   if(ind.rsi<30)tags.push('RSI超卖');
   else if(ind.rsi>70)tags.push('RSI超买');
-  if(d.signals) d.signals.forEach(s=>{if(s.indicator==='MACD')tags.push('MACD '+s.detail);if(s.indicator==='BB')tags.push('布林'+s.detail);if(s.indicator==='EMA')tags.push('EMA交叉')});
+  if(d.signals) d.signals.forEach(s=>{if(s.indicator==='MACD')tags.push('MACD'+s.detail);if(s.indicator==='BB')tags.push('布林'+s.detail);if(s.indicator==='EMA')tags.push('EMA交叉')});
+  const tagHTML=tags.slice(0,2).map(t=>'<span class="ct ct-'+vCls+'">'+esc(t)+'</span>').join('');
 
-  const tagHTML=tags.slice(0,3).map(t=>'<span class="ct ct-'+vCls+'">'+esc(t)+'</span>').join('');
-
-  return '<div class="card '+vCls+'" style="animation-delay:'+(i*0.03)+'s" onclick="openDrawer(\''+esc(d.symbol)+'\')">'+
-    '<div class="card-verdict '+vCls+'">'+vIcon+'</div>'+
-    '<div class="card-icon"><span class="pair-badge" style="background:'+pairColor(d.symbol)+'">'+pairChar(d.symbol)+'</span><div class="nm">'+esc(d.symbol)+'<small>'+vLabel+' · '+esc(TIMEFRAME||'15m')+'</small></div></div>'+
-    '<div class="card-info">'+
-      '<div class="s"><div class="v">$'+(pc.close!=null?Number(pc.close).toLocaleString():'--')+'</div><div class="l">价格</div></div>'+
-      '<div class="s"><div class="v" style="color:'+(cc==='pos'?'var(--green)':'var(--red)')+'">'+cs+fmtPct(pc.change_24h)+'</div><div class="l">涨跌</div></div>'+
-      '<div class="s"><div class="v" style="color:'+(ind.rsi<30?'var(--green)':ind.rsi>70?'var(--red)':'inherit')+'">'+(ind.rsi||'--')+'</div><div class="l">RSI</div></div>'+
-      '<div class="s"><div class="v" style="color:'+(ind.macd>0?'var(--green)':'var(--red)')+'">'+(ind.macd||'--')+'</div><div class="l">MACD</div></div>'+
+  return '<div class="card '+vCls+'" style="animation-delay:'+(i*0.04)+'s" onclick="openDrawer(\''+esc(d.symbol)+'\')">'+
+    '<div class="card-left">'+
+      '<div class="card-verdict '+vCls+'">'+vIcon+'</div>'+
+      '<span class="pair-badge" style="background:'+pairColor(d.symbol)+'">'+pairChar(d.symbol)+'</span>'+
+      '<div class="card-info"><div class="pair">'+esc(d.symbol)+'<small>'+vLabel+' · '+TIMEFRAME+'</small></div></div>'+
+    '</div>'+
+    '<div class="card-metrics">'+
+      '<div class="m"><div class="v">$'+(pc.close!=null?Number(pc.close).toLocaleString():'--')+'</div><div class="l">价格</div></div>'+
+      '<div class="m"><div class="v" style="color:'+(cc==='pos'?'var(--green)':'var(--red)')+'">'+cs+fmtPct(pc.change_24h)+'</div><div class="l">涨跌</div></div>'+
+      '<div class="m"><div class="v" style="color:'+(ind.rsi<30?'var(--green)':ind.rsi>70?'var(--red)':'inherit')+'">'+(ind.rsi||'--')+'</div><div class="l">RSI</div></div>'+
     '</div>'+
     '<div class="card-tags">'+tagHTML+'</div>'+
     '<div class="card-strength '+vCls+'" style="opacity:'+Math.min(Math.abs(d.strength||0)/4,1)+'"></div>'+
@@ -403,7 +363,7 @@ function openDrawer(t){
       '<div class="dw-f"><label>成交量</label><div class="val">'+(pc.volume!=null?Number(pc.volume).toLocaleString():'--')+'</div></div>'+
       '<div class="dw-f"><label>成交量比</label><div class="val">'+(ind.volume_ratio||'--')+'x</div></div>'+
     '</div>'+
-    '<div class="dw-sec"><h3>技术指标</h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">'+
+    '<div class="dw-sec"><h3>技术指标</h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px">'+
       '<div class="dw-f"><label>RSI(14)</label><div class="val" style="color:'+(ind.rsi<30?'var(--green)':ind.rsi>70?'var(--red)':'inherit')+'">'+(ind.rsi||'--')+'</div></div>'+
       '<div class="dw-f"><label>MACD</label><div class="val" style="color:'+(ind.macd>0?'var(--green)':'var(--red)')+'">'+(ind.macd||'--')+'</div></div>'+
       '<div class="dw-f"><label>MACD Signal</label><div class="val">'+(ind.macd_signal||'--')+'</div></div>'+
@@ -425,7 +385,6 @@ function openDrawer(t){
 function closeDrawer(){$('db').classList.remove('open');$('dw').classList.remove('open')}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
 
-// Init
 fetchData();
 setInterval(fetchData,60000);
 </script>
